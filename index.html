@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino Simulation</title>
+    <!-- Font lucu untuk tema cute -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="login-page">
+        <div class="login-card">
+            <h2>Welcome ✨</h2>
+            <p>Masukkan password rahasia untuk masuk!</p>
+            <div class="input-group">
+                <input type="password" id="password-input" placeholder="usn tiktok">
+                <button id="login-btn">Login</button>
+            </div>
+            <p id="error-msg" class="error-msg hidden">Oops! Salah password nih 🥺</p>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER (Awalnya disembunyikan) -->
+    <div id="app-container" class="app-container">
+        <div class="main-container">
+            <h2 class="instruction-title">✨ Insert the USB to Arduino ✨</h2>
+            <!-- RANGKAIAN CONTAINER -->
+            <div class="rangkaian-container">
+                <img src="rangkaian.png" alt="Rangkaian Arduino" class="rangkaian-img">
+                
+                <!-- USB PORT AREA -->
+                <div class="usb-port-area" id="usb-port-area"></div>
+                
+                <!-- LED INDICATOR -->
+                <div class="led-indicator" id="led-indicator"></div>
+                
+                <!-- TFT SCREEN AREA -->
+                <div class="tft-area" id="tft-area">
+                    <!-- BOOTING ANIMATION -->
+                    <div class="booting-screen" id="booting-screen">
+                        <span id="booting-text"></span>
+                    </div>
+                    <!-- TFT VIDEO AREA -->
+                    <video id="tft-video" class="tft-video" src="video.mp4" playsinline preload="auto"></video>
+                    <!-- PLAY OVERLAY (FALLBACK) -->
+                    <div id="play-overlay" class="play-overlay">
+                        <span>▶️</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DRAGGABLE USB CABLE -->
+            <div class="draggable-usb-cable" id="usb-cable">
+                <img src="usb_cable.png" alt="USB Cable">
+            </div>
+        </div>
+    </div>
+
+    <!-- THANK YOU OVERLAY -->
+    <div class="thank-you-overlay" id="thank-you-overlay">
+        <div class="thank-you-content">
+            <h1>THANK YOU YAW ✨</h1>
+            <!-- REPLAY SYSTEM -->
+            <button id="replay-btn" class="replay-btn">Replay</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

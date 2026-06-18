@@ -1,0 +1,426 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Soft pink cute background */
+    background: linear-gradient(135deg, #fff0f3, #ffccd5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Mencegah scroll saat drag */
+}
+
+/* =========================================
+   LOGIN PAGE STYLES 
+   ========================================= */
+.login-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6ea, #ffb3c6);
+    z-index: 1000;
+    transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+}
+
+.login-page.hidden {
+    opacity: 0;
+    transform: translateY(-20px);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 3.5rem 3rem;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.login-card h2 {
+    color: #ff4d85;
+    margin-bottom: 0.5rem;
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.login-card p {
+    color: #ff85a2;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.input-group input {
+    padding: 15px 20px;
+    border-radius: 20px;
+    border: 2px solid #ffb3c6;
+    font-size: 1.2rem;
+    width: 100%;
+    min-width: 250px;
+    max-width: 350px;
+    outline: none;
+    text-align: center;
+    color: #ff4d85;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+}
+
+.input-group input::placeholder {
+    color: #ffb3c6;
+    font-weight: 400;
+}
+
+.input-group input:focus {
+    border-color: #ff4d85;
+    box-shadow: 0 0 15px rgba(255, 77, 133, 0.3);
+}
+
+.input-group button {
+    padding: 12px 40px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3);
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Nunito', sans-serif;
+}
+
+.input-group button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 117, 140, 0.6);
+}
+
+.error-msg {
+    color: #ff4d4d !important;
+    margin-top: 1.5rem;
+    font-weight: 800;
+    font-size: 1rem !important;
+    margin-bottom: 0 !important;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.error-msg.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   APP CONTAINER (Arduino Area)
+   ========================================= */
+.app-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Awalnya disembunyikan sampai login sukses */
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+    transition: opacity 1s ease, transform 1s ease, visibility 1s;
+}
+
+.app-container.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1); /* Efek zoom in pelan-pelan saat masuk */
+}
+
+/* Zoom out effect untuk rangkaian (agar tidak full layar) */
+.main-container {
+    position: relative;
+    width: 85%;
+    max-width: 900px; /* Ukuran lebih kecil dari layar asli (Zoom Out) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* Tambahan bingkai aesthetic untuk Arduino */
+    background: rgba(255, 255, 255, 0.45);
+    padding: 3rem;
+    border-radius: 40px;
+    box-shadow: 0 20px 50px rgba(255, 105, 180, 0.15);
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.6);
+}
+
+.instruction-title {
+    width: 100%;
+    text-align: center;
+    color: #ff4d85;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    text-shadow: 0 3px 10px rgba(255, 255, 255, 0.8);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.rangkaian-container {
+    position: relative;
+    width: 100%;
+}
+
+.rangkaian-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    pointer-events: none; 
+    filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.15)); /* Memberi bayangan pada gambar arduino */
+}
+
+/* USB PORT AREA */
+.usb-port-area {
+    position: absolute;
+    left: 1%; 
+    top: 15%;
+    width: 12%;
+    height: 18%;
+    z-index: 10;
+}
+
+/* LED INDICATOR */
+.led-indicator {
+    position: absolute;
+    left: 53.2%;
+    top: 26.5%;
+    width: 1.2%;
+    padding-bottom: 1.2%; 
+    border-radius: 50%;
+    background-color: transparent; 
+    z-index: 10;
+    transform: translate(-50%, -50%);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.led-indicator.on {
+    background-color: #0f0; 
+    box-shadow: 0 0 8px #0f0, 0 0 15px #0f0; 
+}
+
+/* TFT SCREEN AREA */
+.tft-area {
+    position: absolute;
+    left: 68.8%;
+    top: 22.5%;
+    width: 21.8%;
+    height: 39%;
+    background-color: #000; 
+    z-index: 5;
+    overflow: hidden;
+    border-radius: 4px; /* Sedikit melengkung agar lebih smooth */
+}
+
+/* BOOTING ANIMATION */
+.booting-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: monospace;
+    font-size: 1.5vw;
+    z-index: 2;
+    display: none; 
+}
+
+/* TFT VIDEO AREA */
+.tft-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill; 
+    display: none; 
+    z-index: 1;
+}
+
+/* PLAY OVERLAY (FALLBACK) */
+.play-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+    cursor: pointer;
+}
+
+.play-overlay span {
+    font-size: 3vw;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+    transition: transform 0.2s ease;
+}
+
+.play-overlay:hover span {
+    transform: scale(1.2);
+}
+
+/* DRAGGABLE USB CABLE */
+.draggable-usb-cable {
+    position: absolute;
+    left: -15%; /* Geser kabel keluar dari kotak container arduino awalnya */
+    top: 70%;
+    width: 45%; /* Diperbesar agar sesuai dengan ukuran port abu-abu */
+    cursor: grab;
+    z-index: 20;
+    user-select: none;
+    touch-action: none; 
+    filter: drop-shadow(5px 5px 15px rgba(0,0,0,0.3));
+    transition: clip-path 0.2s ease, transform 0.2s ease;
+}
+
+.draggable-usb-cable.inserted {
+    /* Memotong 12% bagian ujung besi kabel (kanan) agar terlihat masuk ke port */
+    clip-path: inset(0 12% 0 0); 
+    /* Kabel ditarik masuk sedikit ke kanan */
+    transform: translateX(4%);
+}
+
+.draggable-usb-cable img {
+    width: 100%;
+    height: auto;
+    pointer-events: none; 
+}
+
+.draggable-usb-cable:active {
+    cursor: grabbing;
+}
+
+/* THANK YOU OVERLAY */
+.thank-you-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(255, 182, 193, 0.95); /* Soft pink overlay semi transparan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; 
+    transition: opacity 1.5s ease, visibility 1.5s ease;
+}
+
+.thank-you-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto; 
+}
+
+.thank-you-content {
+    text-align: center;
+    color: #fff;
+    transform: scale(0.5);
+    transition: transform 1.5s ease;
+}
+
+.thank-you-overlay.show .thank-you-content {
+    transform: scale(1);
+}
+
+.thank-you-content h1 {
+    font-size: 4.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 5px 15px rgba(255, 77, 133, 0.4);
+    font-weight: 800;
+    color: #fff;
+}
+
+/* REPLAY SYSTEM */
+.replay-btn {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    color: #ff4d85;
+    background: #fff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 77, 133, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+}
+
+.replay-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(255, 77, 133, 0.4);
+}
+
+.replay-btn:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 768px) {
+    .login-card h2 { font-size: 2rem; }
+    .input-group input { min-width: 200px; }
+    .thank-you-content h1 { font-size: 2.5rem; }
+    .booting-screen { font-size: 3vw; }
+    .draggable-usb-cable {
+        width: 55%;
+        left: -10%;
+    }
+    .instruction-title {
+        font-size: 1.5rem;
+    }
+    .main-container {
+        padding: 1.5rem;
+        width: 95%;
+        border-radius: 20px;
+    }
+}
